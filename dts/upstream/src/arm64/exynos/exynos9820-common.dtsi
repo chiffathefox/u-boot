@@ -137,6 +137,19 @@
 
 		regulator-boot-on;
 	};
+
+	wlanen_regulator: wlanen-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "wlanen";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&gpg0 5 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		startup-delay-us = <200000>;
+		off-on-delay-us = <50000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&wlanen_pin>;
+	};
 };
 
 &acpm_ipc {
@@ -225,6 +238,26 @@
 	clock-frequency = <26000000>;
 };
 
+&pcie0 {
+	status = "okay";
+
+	pcie@0 {
+		compatible = "pciclass,0604";
+		reg = <0x0 0x0 0x0 0x0 0x0>;
+		bus-range = <0x01 0xff>;
+		device_type = "pci";
+		vpcie3v3-supply = <&wlanen_regulator>;
+
+		#address-cells = <3>;
+		#size-cells = <2>;
+		ranges;
+	};
+};
+
+&pcie0_phy {
+	status = "okay";
+};
+
 &pinctrl_alive {
 	key_volup: key-volup-pins {
 		samsung,pins = "gpa0-3";
@@ -266,6 +299,17 @@
 		samsung,pin-function = <EXYNOS_PIN_FUNC_EINT>;
 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
 		samsung,pin-drv = <EXYNOS7_PIN_DRV_LV1>;
+	};
+};
+
+&pinctrl_peric0 {
+	wlanen_pin: wlanen-pins {
+		samsung,pins = "gpg0-5";
+		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
+		samsung,pin-drv = <EXYNOS7_PIN_DRV_LV4>;
+		samsung,pin-con-pdn = <EXYNOS_PIN_PDN_PREV>;
+		samsung,pin-pud-pdn = <EXYNOS_PIN_PULL_NONE>;
 	};
 };
 

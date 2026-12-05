@@ -7,6 +7,7 @@
 
 #include <dt-bindings/clock/exynos9820.h>
 #include <dt-bindings/clock/samsung,exynos9820-acpm.h>
+#include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/interrupt-controller/exynos9820.h>
 
@@ -967,6 +968,56 @@
 			reg-names = "phy-pma";
 			#phy-cells = <0>;
 			samsung,pmu-syscon = <&pmu_system_controller>;
+		};
+
+		pcie0: pcie@13ed0000 {
+			compatible = "samsung,exynos9820-pcie";
+			reg = <0x13f00000 0x1000>,
+			      <0x13ed0000 0x1000>,
+			      <0x14ffe000 0x2000>;
+			reg-names = "dbi", "elbi", "config";
+			clocks = <&cmu_fsys1 CLK_GOUT_FSYS1_PCIE_GEN2_DBI_ACLK>,
+				 <&cmu_fsys1 CLK_GOUT_FSYS1_PCIE_GEN2_MSTR_ACLK>,
+				 <&cmu_fsys1 CLK_GOUT_FSYS1_PCIE_GEN2_SLV_ACLK>,
+				 <&cmu_fsys1 CLK_GOUT_FSYS1_PCIE_GEN2_PIPE2_DIGITAL_X1_WRAP_INST_0_I_APB_PCLK_SCL>,
+				 <&cmu_fsys1 CLK_GOUT_FSYS1_PCIE_GEN2_PHY_REFCLK_IN>;
+			clock-names = "dbi",
+				      "mstr",
+				      "slv",
+				      "pipe",
+				      "phy_reg";
+
+			#address-cells = <3>;
+			#size-cells = <2>;
+			device_type = "pci";
+			bus-range = <0x00 0xff>;
+			ranges = <0x02000000 0x0 0x14000000 0x14000000 0x0 0x00ff0000>;
+			phys = <&pcie0_phy>;
+
+			interrupts = <GIC_SPI 253 IRQ_TYPE_LEVEL_HIGH>;
+			#interrupt-cells = <1>;
+			interrupt-map-mask = <0 0 0 0>;
+			interrupt-map = <0 0 0 0 &gic GIC_SPI 253 IRQ_TYPE_LEVEL_HIGH>;
+
+			num-lanes = <1>;
+			max-link-speed = <2>;
+
+			reset-gpios = <&gpf2 2 GPIO_ACTIVE_LOW>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&pcie0_clkreq>;
+
+			status = "disabled";
+		};
+
+		pcie0_phy: pcie-phy@13ef0000 {
+			compatible = "samsung,exynos9820-pcie-phy";
+			reg = <0x13ef0000 0x1000>,
+			      <0x13ee0000 0x200>;
+			reg-names = "phy", "pcs";
+			samsung,pmu-syscon = <&pmu_system_controller>;
+			samsung,fsys-sysreg = <&sysreg_fsys1>;
+			#phy-cells = <0>;
+			status = "disabled";
 		};
 
 		pinctrl_vts: pinctrl@15580000 {
