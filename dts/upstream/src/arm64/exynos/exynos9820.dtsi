@@ -525,6 +525,70 @@
 		 */
 	};
 
+	gpu_opp_table: opp-table-3 {
+		compatible = "operating-points-v2";
+
+		opp-100000000 {
+			opp-hz = /bits/ 64 <100000000>;
+			opp-microvolt = <537500>;
+		};
+
+		opp-156000000 {
+			opp-hz = /bits/ 64 <156000000>;
+			opp-microvolt = <543750>;
+		};
+
+		opp-200000000 {
+			opp-hz = /bits/ 64 <200000000>;
+			opp-microvolt = <568750>;
+		};
+
+		opp-260000000 {
+			opp-hz = /bits/ 64 <260000000>;
+			opp-microvolt = <568750>;
+		};
+
+		opp-325000000 {
+			opp-hz = /bits/ 64 <325000000>;
+			opp-microvolt = <587500>;
+		};
+
+		opp-377000000 {
+			opp-hz = /bits/ 64 <377000000>;
+			opp-microvolt = <612500>;
+		};
+
+		opp-433000000 {
+			opp-hz = /bits/ 64 <433000000>;
+			opp-microvolt = <625000>;
+		};
+
+		opp-572000000 {
+			opp-hz = /bits/ 64 <572000000>;
+			opp-microvolt = <650000>;
+		};
+
+		opp-598000000 {
+			opp-hz = /bits/ 64 <598000000>;
+			opp-microvolt = <656250>;
+		};
+
+		opp-650000000 {
+			opp-hz = /bits/ 64 <650000000>;
+			opp-microvolt = <662500>;
+		};
+
+		opp-676000000 {
+			opp-hz = /bits/ 64 <676000000>;
+			opp-microvolt = <668750>;
+		};
+
+		opp-702000000 {
+			opp-hz = /bits/ 64 <702000000>;
+			opp-microvolt = <681250>;
+		};
+	};
+
 	firmware {
 		acpm_ipc: power-management {
 			compatible = "samsung,exynos9820-acpm-ipc";
@@ -1141,6 +1205,13 @@
 			reg = <0x15862100 0x20>;
 			#power-domain-cells = <0>;
 			label = "G3D";
+
+			/*
+			 * Disabed because downstream uses complicated
+			 * poweron procedure. Without it the power domain
+			 * just hangs.
+			 */
+			status = "disabled";
 		};
 
 		pd_fsys0a: power-domain@15862200 {
@@ -1303,6 +1374,22 @@
 			compatible = "samsung,exynos9820-g3d-sysreg", "syscon";
 			reg = <0x18420000 0x10000>;
 			/* Clock omitted to keep the clock driver simple */
+		};
+
+		gpu: gpu@18500000 {
+			compatible = "samsung,exynos9820-mali", "arm,mali-bifrost";
+			reg = <0x18500000 0x5000>;
+			interrupts = <GIC_SPI 288 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 287 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 289 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-names = "job", "mmu", "gpu";
+			clocks = <&acpm_ipc EXYNOS9820_CLK_ACPM_DVFS_G3D>;
+			clock-names = "core";
+			#cooling-cells = <2>;
+			operating-points-v2 = <&gpu_opp_table>;
+			dma-coherent;
+
+			status = "disabled";
 		};
 
 		pinctrl_aud: pinctrl@18c60000 {

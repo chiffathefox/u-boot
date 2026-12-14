@@ -176,6 +176,10 @@
 	};
 };
 
+&gpu {
+	status = "okay";
+};
+
 &hsi2c10 {
 	clock-frequency = <400000>;
 	status = "okay";
