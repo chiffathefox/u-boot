@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
+/*
+ * Samsung Galaxy S10e (beyond0lte/SM-G970F) device tree source
+ *
+ * Copyright (c) 2026 chiffathefox <chiffathefoxx@gmail.com>
+ */
+
+/dts-v1/;
+#include "exynos9820-common.dtsi"
+
+/ {
+	model = "Samsung Galaxy S10e (SM-G970F)";
+	compatible = "samsung,beyond0lte", "samsung,exynos9820";
+	chassis-type = "handset";
+
+	chosen {
+		framebuffer0: framebuffer@ca000000 {
+			compatible = "simple-framebuffer";
+			reg = <0x0 0xca000000 (1080 * 2280 * 4)>;
+			width = <1080>;
+			height = <2280>;
+			stride = <(1080 * 4)>;
+			format = "a8r8g8b8";
+			panel = <&panel>;
+
+			/* Dummy panel for simple-framebuffer dimension info */
+			panel: dummy-panel {
+				width-mm = <63>;
+				height-mm = <133>;
+			};
+		};
+	};
+};
+
+&battery {
+	compatible = "simple-battery";
+	constant-charge-current-max-microamp = <2250000>;
+	charge-full-design-microamp-hours = <3000000>;
+};

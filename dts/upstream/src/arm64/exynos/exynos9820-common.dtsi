@@ -113,6 +113,13 @@
 			no-map;
 		};
 
+		/* 6GB variants */
+		el2_earlymem@97e000000 {
+			reg = <0x9 0x7e000000 0x2000000>;
+			no-map;
+		};
+
+		/* 8GB variants */
 		el2_earlymem@9fd800000 {
 			reg = <0x9 0xfd800000 0x2800000>;
 			no-map;

@@ -183,6 +183,14 @@ static struct exynos_board_info exynos_board_info_match[] = {
 		.match_model = "G610",
 		.match_max_rev = U8_MAX,
 	}, {
+		/* Samsung Galaxy S10e */
+		.name = "beyond0lte",
+		.chip = "exynos9820",
+		.dram_bank_bases = exynos9820_common_dram_bank_bases,
+		.match = exynos7870_fdt_match,
+		.match_model = "G970",
+		.match_max_rev = U8_MAX,
+	}, {
 		/* Samsung Galaxy S10 */
 		.name = "beyond1lte",
 		.chip = "exynos9820",
